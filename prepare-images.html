@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Preparation Tool - Soumya 3D Portrait</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #0a0612 0%, #1a0b2e 100%);
+  color: white;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #ff4d8f;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 50px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stage-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stage-number {
+  font-size: 14px;
+  color: #ff4d8f;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.stage-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+
+.preview-box {
+  width: 100%;
+  height: 250px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+.upload-btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #ff4d8f, #c83e78);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 77, 143, 0.4);
+}
+
+.status {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #4ade80;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 15px 40px;
+  background: #ffd700;
+  color: #0a0612;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.info-box {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 40px;
+}
+
+.info-box h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.info-box ul {
+  list-style-position: inside;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.output-box {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 30px;
+  display: none;
+}
+
+.output-box.visible {
+  display: block;
+}
+
+.output-box h3 {
+  color: #4ade80;
+  margin-bottom: 20px;
+}
+
+.code-block {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #4ade80;
+  margin-bottom: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.copy-btn {
+  padding: 8px 20px;
+  background: #4ade80;
+  color: #0a0612;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.copy-btn:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .stages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎨 Image Preparation Tool</h1>
+  <p class="subtitle">Upload your 8 pencil drawing stages for Soumya's 3D Portrait</p>
+
+  <div class="info-box">
+    <h3>📋 Instructions:</h3>
+    <ul>
+      <li>Upload all 8 drawing stage images in order</li>
+      <li>Supported formats: JPG, PNG, WebP</li>
+      <li>Recommended size: 1200x1500px or similar portrait ratio</li>
+      <li>Keep files under 2MB each for best performance</li>
+      <li>After uploading all 8, click "Generate Code" to get the Base64 version</li>
+    </ul>
+  </div>
+
+  <div class="stages-grid" id="stagesGrid"></div>
+
+  <div class="actions">
+    <button class="action-btn" id="generateBtn" disabled>Generate Base64 Code</button>
+    <button class="action-btn" id="downloadBtn" disabled>Download All as ZIP</button>
+  </div>
+
+  <div class="output-box" id="outputBox">
+    <h3>✅ Base64 Code Generated!</h3>
+    <p style="margin-bottom: 15px; color: rgba(255,255,255,0.7);">
+      Copy this code and paste it into soumya-3d.html at line ~450 (replace the imageFiles array):
+    </p>
+    <div class="code-block" id="codeBlock"></div>
+    <button class="copy-btn" id="copyBtn">📋 Copy to Clipboard</button>
+  </div>
+</div>
+
+<script>
+const stages = [
+  { id: 1, name: 'OUTLINE', desc: 'Initial pencil outline', filename: 'stage1.jpg' },
+  { id: 2, name: 'FACE STRUCTURE', desc: 'Face structure', filename: 'stage2.jpg' },
+  { id: 3, name: 'EYES & EYEBROWS', desc: 'Eyes and eyebrows', filename: 'stage3.jpg' },
+  { id: 4, name: 'NOSE & LIPS', desc: 'Nose and lips', filename: 'stage4.jpg' },
+  { id: 5, name: 'HAIR DRAWING', desc: 'Hair drawing', filename: 'stage5.jpg' },
+  { id: 6, name: 'SHADING', desc: 'Facial shading', filename: 'stage6.jpg' },
+  { id: 7, name: 'COMPLETE PORTRAIT', desc: 'Complete portrait', filename: 'stage7.jpg' },
+  { id: 8, name: 'FINAL MASTERPIECE', desc: 'Final masterpiece', filename: 'stage8.jpg' }
+];
+
+const uploadedImages = {};
+let uploadCount = 0;
+
+const stagesGrid = document.getElementById('stagesGrid');
+const generateBtn = document.getElementById('generateBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const outputBox = document.getElementById('outputBox');
+const codeBlock = document.getElementById('codeBlock');
+const copyBtn = document.getElementById('copyBtn');
+
+// Create stage cards
+stages.forEach((stage, index) => {
+  const card = document.createElement('div');
+  card.className = 'stage-card';
+  card.innerHTML = `
+    <div class="stage-number">STAGE ${stage.id}</div>
+    <div class="stage-title">${stage.name}</div>
+    <div class="preview-box" id="preview-${index}">
+      <div class="preview-placeholder">No image uploaded</div>
+    </div>
+    <label class="upload-btn">
+      📤 Upload Image
+      <input type="file" accept="image/*" style="display:none;" data-index="${index}">
+    </label>
+    <div class="status" id="status-${index}"></div>
+  `;
+  stagesGrid.appendChild(card);
+});
+
+// Handle file uploads
+document.querySelectorAll('input[type="file"]').forEach(input => {
+  input.addEventListener('change', (e) => {
+    const index = parseInt(e.target.dataset.index);
+    const file = e.target.files[0];
+    
+    if (!file) return;
+    
+    const reader = new FileReader();
+    
+    reader.onload = (event) => {
+      const base64 = event.target.result;
+      uploadedImages[index] = {
+        base64: base64,
+        filename: stages[index].filename,
+        size: (file.size / 1024).toFixed(2) + ' KB'
+      };
+      
+      // Show preview
+      const preview = document.getElementById(`preview-${index}`);
+      preview.innerHTML = `<img src="${base64}" alt="Stage ${index + 1}">`;
+      
+      // Show status
+      const status = document.getElementById(`status-${index}`);
+      status.textContent = `✓ Uploaded (${uploadedImages[index].size})`;
+      
+      uploadCount++;
+      
+      // Enable buttons when all uploaded
+      if (uploadCount === 8) {
+        generateBtn.disabled = false;
+        downloadBtn.disabled = false;
+      }
+    };
+    
+    reader.readAsDataURL(file);
+  });
+});
+
+// Generate Base64 code
+generateBtn.addEventListener('click', () => {
+  let code = 'const imageFiles = [\n';
+  
+  for (let i = 0; i < 8; i++) {
+    if (uploadedImages[i]) {
+      code += `  '${uploadedImages[i].base64}'`;
+      if (i < 7) code += ',';
+      code += '\n';
+    }
+  }
+  
+  code += '];';
+  
+  codeBlock.textContent = code;
+  outputBox.classList.add('visible');
+  
+  // Scroll to output
+  outputBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+// Copy to clipboard
+copyBtn.addEventListener('click', () => {
+  const text = codeBlock.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    copyBtn.textContent = '✓ Copied!';
+    setTimeout(() => {
+      copyBtn.textContent = '📋 Copy to Clipboard';
+    }, 2000);
+  });
+});
+
+// Download as ZIP (simplified - just downloads images with correct names)
+downloadBtn.addEventListener('click', () => {
+  alert('💡 Tip: Right-click each preview image and "Save As" with the suggested filename.\n\nOr use the Base64 method above to embed images directly in the HTML file!');
+});
+
+console.log('Image Preparation Tool Ready! 🎨');
+</script>
+
+</body>
+</html>

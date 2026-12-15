@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupa - A Beautiful Story ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#100813;
+  color:#fff;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+
+header{
+  height:70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 6%;
+  background:#160c1b;
+  border-bottom:1px solid #ffffff20;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{font-size:27px;color:#ff8db8}
+nav{letter-spacing:3px;font-size:11px;color:#e9bfd0}
+
+button,.upload,.page-link{
+  border:1px solid #ff8db8;
+  background:#c83e78;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:13px;
+  text-decoration:none;
+  display:inline-block;
+}
+
+button:hover,.upload:hover,.page-link:hover{background:#ec5795}
+
+.hero{
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:radial-gradient(circle,#54233e,#100813 70%);
+  padding:30px;
+}
+
+.hero small,.section-label{
+  color:#ff9cbe;
+  letter-spacing:5px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(45px,8vw,90px);
+  font-weight:normal;
+  animation:fade 3s;
+}
+
+.hero h2{
+  margin:20px;
+  font-weight:normal;
+  color:#ff9cbe;
+}
+
+.hero p{line-height:2;color:#e9c8d8}
+
+section{padding:90px 6%;text-align:center}
+
+h2{font-weight:normal;font-size:clamp(30px,5vw,48px)}
+
+#art-section{
+  background:linear-gradient(#100813,#261329);
+}
+
+.scene{
+  height:560px;
+  max-width:950px;
+  margin:40px auto;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+  background:radial-gradient(circle,#593047,#160d1c);
+  border:1px solid #ff9cbe50;
+}
+
+#three-container{width:100%;height:100%}
+#three-container canvas{display:block}
+
+.pencil{
+  position:absolute;
+  font-size:35px;
+  pointer-events:none;
+  z-index:3;
+  display:none;
+  transform:rotate(-35deg);
+  filter:drop-shadow(0 0 8px #fff);
+}
+
+.drawing-status{
+  color:#ff9cbe;
+  margin:15px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin:25px;
+}
+
+input[type=range]{accent-color:#ff80ac}
+
+.quotes{
+  background:radial-gradient(circle,#42203a,#100813);
+}
+
+.quote-card{
+  max-width:700px;
+  margin:40px auto;
+  padding:50px 25px;
+  border:1px solid #ff8db850;
+  background:#ffffff09;
+  border-radius:20px;
+  min-height:220px;
+  display:flex;
+  justify-content:center;
+  flex-direction:column;
+}
+
+.quote-card h3{
+  font-size:clamp(20px,3vw,30px);
+  line-height:1.7;
+  font-weight:normal;
+}
+
+.quote-card p{color:#ff9cbe;margin-top:20px}
+
+.ending{
+  min-height:70vh;
+  background:radial-gradient(circle,#59223f,#100813);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.ending .heart{
+  color:#ff4d92;
+  font-size:70px;
+  animation:beat 1.2s infinite;
+}
+
+.ending h2{
+  color:#ff9cbe;
+  font-size:75px;
+  margin:20px;
+}
+
+.ending p{max-width:500px;line-height:2}
+
+footer{
+  padding:25px;
+  text-align:center;
+  color:#d7a8be;
+}
+
+@keyframes beat{
+  50%{transform:scale(1.3)}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:600px){
+  nav{display:none}
+  .scene{height:450px}
+  header{padding:0 4%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">R ♥</div>
+  <nav>A BEAUTIFUL STORY</nav>
+  <a class="page-link" href="soumya.html">Soumya's Garden ♥</a>
+  <button id="musicBtn">♫ Play Music</button>
+</header>
+
+<div class="hero">
+  <small>A LITTLE WORLD OF BEAUTY</small>
+  <h1>A Beautiful Story</h1>
+  <h2>Dedicated to Rupa ❤️</h2>
+  <p>
+    Some sketches are created with pencils.<br>
+    Some beautiful memories are created with love.
+  </p>
+  <br>
+  <button onclick="document.getElementById('art-section').scrollIntoView({behavior:'smooth'})">
+    Discover Her World ↓
+  </button>
+</div>
+
+<section id="art-section">
+
+  <div class="section-label">A SPECIAL ARTWORK</div>
+  <h2>Watch Her Sketch Come Alive</h2>
+
+  <div class="scene">
+    <div id="three-container"></div>
+    <div class="pencil" id="pencil">✏️</div>
+  </div>
+
+  <div class="drawing-status" id="status">
+    WAITING FOR YOUR ARTWORK
+  </div>
+
+  <div class="controls">
+    <label class="upload">
+      Upload Rupa Sketch
+      <input type="file" id="imageUpload" accept="image/*" hidden>
+    </label>
+
+    <button id="drawBtn">✏️ Start Drawing</button>
+    <button id="rotateBtn">360° Rotation: ON</button>
+    <button id="resetBtn">Reset View</button>
+  </div>
+
+  <p style="color:#d5aabe;font-size:12px">
+    Drag to rotate · Scroll to zoom · Watch the drawing reveal
+  </p>
+
+</section>
+
+<section class="quotes">
+
+  <div class="section-label">WORDS FROM THE HEART</div>
+  <h2>Beauty in Every Thought</h2>
+
+  <div class="quote-card">
+    <h3 id="quote">
+      Beauty is not just what the eyes see;
+      it is what the heart feels.
+    </h3>
+    <p>— A thought for Rupa ❤️</p>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeQuote(-1)">← Previous</button>
+    <button onclick="changeQuote(1)">Next Quote →</button>
+  </div>
+
+</section>
+
+<section class="ending">
+
+  <div class="heart">♥</div>
+  <p>A SPECIAL DEDICATION</p>
+  <h2>For Rupa</h2>
+
+  <p>
+    Some art is created by hands.
+    Some memories are created by the heart.
+    And some beautiful moments stay forever.
+  </p>
+
+  <br>
+  <h3 style="color:#ff9cbe">With Love ❤️</h3>
+
+</section>
+
+<footer>
+  Created with Love & Creativity ❤️
+</footer>
+
+<audio id="music" loop></audio>
+
+<div style="text-align:center;padding:15px">
+  <label class="upload">
+    Upload Background Music
+    <input type="file" id="audioUpload" accept="audio/*" hidden>
+  </label>
+  <br><br>
+  <label style="font-size:12px;color:#ffb1cd">
+    Music Volume
+    <input id="volume" type="range" min="0" max="1" step="0.05" value="0.45">
+  </label>
+</div>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+// ===================================
+// ARTWORK CANVAS
+// ===================================
+
+const W=700,H=850;
+
+const art=document.createElement("canvas");
+art.width=W;
+art.height=H;
+
+const ctx=art.getContext("2d");
+
+const cover=document.createElement("canvas");
+cover.width=W;
+cover.height=H;
+
+const coverCtx=cover.getContext("2d");
+
+let uploadedImage=null;
+let drawing=false;
+let progress=0;
+let strokes=[];
+let strokeIndex=0;
+
+// Paper texture
+function makePaper(){
+  coverCtx.fillStyle="#eee7dc";
+  coverCtx.fillRect(0,0,W,H);
+
+  for(let i=0;i<5000;i++){
+    coverCtx.fillStyle="rgba(90,70,50,0.025)";
+    coverCtx.fillRect(Math.random()*W,Math.random()*H,1,1);
+  }
+}
+
+makePaper();
+
+// Placeholder
+function drawPlaceholder(){
+  ctx.fillStyle="#eee7dc";
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#777";
+  ctx.textAlign="center";
+  ctx.font="35px Georgia";
+  ctx.fillText("Upload Rupa's Sketch",W/2,H/2);
+  ctx.font="20px Georgia";
+  ctx.fillText("Your artwork will appear here",W/2,H/2+45);
+}
+
+drawPlaceholder();
+
+// ===================================
+// THREE.JS SCENE
+// ===================================
+
+const container=document.getElementById("three-container");
+
+const scene=new THREE.Scene();
+
+const camera=new THREE.PerspectiveCamera(
+  40,
+  container.clientWidth/container.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.set(0,0,7);
+
+const renderer=new THREE.WebGLRenderer({
+  alpha:true,
+  antialias:true
+});
+
+renderer.setSize(container.clientWidth,container.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,2));
+
+const light=new THREE.PointLight(0xffa0c4,40);
+light.position.set(-3,3,5);
+scene.add(light);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+
+controls.enableDamping=true;
+controls.autoRotate=true;
+controls.autoRotateSpeed=0.8;
+controls.minDistance=4;
+controls.maxDistance=11;
+
+const group=new THREE.Group();
+scene.add(group);
+
+// Artwork texture
+const texture=new THREE.CanvasTexture(art);
+texture.colorSpace=THREE.SRGBColorSpace;
+
+const material=new THREE.MeshBasicMaterial({
+  map:texture,
+  side:THREE.DoubleSide
+});
+
+const plane=new THREE.Mesh(
+  new THREE.PlaneGeometry(3.3,4),
+  material
+);
+
+group.add(plane);
+
+// Frame
+const frameMaterial=new THREE.MeshStandardMaterial({
+  color:0x9c625f,
+  metalness:0.6,
+  roughness:0.35
+});
+
+function frameBar(w,h,x,y){
+  const bar=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,0.15),
+    frameMaterial
+  );
+
+  bar.position.set(x,y,-0.1);
+  group.add(bar);
+}
+
+frameBar(3.5,0.13,0,2.06);
+frameBar(3.5,0.13,0,-2.06);
+frameBar(0.13,4,1.74,0);
+frameBar(0.13,4,-1.74,0);
+
+// ===================================
+// UPLOAD IMAGE
+// ===================================
+
+const upload=document.getElementById("imageUpload");
+
+upload.addEventListener("change",e=>{
+
+  const file=e.target.files[0];
+
+  if(!file)return;
+
+  const reader=new FileReader();
+
+  reader.onload=event=>{
+
+    const img=new Image();
+
+    img.onload=()=>{
+
+      uploadedImage=img;
+
+      drawing=false;
+      progress=0;
+
+      makePaper();
+
+      ctx.clearRect(0,0,W,H);
+
+      drawPlaceholder();
+
+      texture.needsUpdate=true;
+
+      document.getElementById("status").textContent=
+        "ARTWORK READY — PRESS START DRAWING";
+
+    };
+
+    img.src=event.target.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+// ===================================
+// CREATE DRAWING STROKES
+// ===================================
+
+function createStrokes(){
+
+  strokes=[];
+
+  // Fit image while maintaining its proportions
+  const scale=Math.min(W/uploadedImage.width,H/uploadedImage.height);
+
+  const iw=uploadedImage.width*scale;
+  const ih=uploadedImage.height*scale;
+
+  const ox=(W-iw)/2;
+  const oy=(H-ih)/2;
+
+  const step=4;
+
+  for(let y=0;y<H;y+=step){
+
+    const direction=Math.random()>0.5?1:-1;
+
+    for(let x=0;x<W;x+=step){
+
+      const xx=direction===1?x:W-x;
+
+      strokes.push({
+        x:xx,
+        y:y,
+        length:8+Math.random()*18,
+        angle:(Math.random()-0.5)*0.7
+      });
+
+    }
+
+  }
+
+  // Store image placement
+  window.imageFit={ox,oy,iw,ih};
+
+}
+
+// ===================================
+// START DRAWING ANIMATION
+// ===================================
+
+document.getElementById("drawBtn").onclick=()=>{
+
+  if(!uploadedImage){
+
+    alert("Please upload Rupa's pencil sketch first ❤️");
+    return;
+
+  }
+
+  createStrokes();
+
+  // Draw the original artwork behind the paper mask
+  ctx.clearRect(0,0,W,H);
+
+  const {ox,oy,iw,ih}=window.imageFit;
+
+  ctx.fillStyle="#eee7dc";
+  ctx.fillRect(0,0,W,H);
+
+  // Draw sketch into artwork canvas
+  ctx.drawImage(uploadedImage,ox,oy,iw,ih);
+
+  // Cover the artwork with paper overlay
+  coverCtx.globalCompositeOperation="source-over";
+  makePaper();
+
+  drawing=true;
+  progress=0;
+  strokeIndex=0;
+
+  document.getElementById("status").textContent=
+    "✏️ ARTIST IS DRAWING...";
+
+  document.getElementById("pencil").style.display="block";
+
+};
+
+// ===================================
+// DRAW REVEAL ANIMATION
+// ===================================
+
+const pencil=document.getElementById("pencil");
+
+function animateDrawing(){
+
+  if(!drawing)return;
+
+  const speed=65;
+
+  for(let i=0;i<speed;i++){
+
+    if(strokeIndex>=strokes.length){
+
+      drawing=false;
+
+      pencil.style.display="none";
+
+      document.getElementById("status").textContent=
+        "❤️ YOUR ARTWORK IS COMPLETE";
+
+      break;
+
+    }
+
+    const s=strokes[strokeIndex++];
+
+    coverCtx.globalCompositeOperation="destination-out";
+    coverCtx.strokeStyle="rgba(0,0,0,1)";
+    coverCtx.lineWidth=5;
+    coverCtx.lineCap="round";
+
+    coverCtx.beginPath();
+    coverCtx.moveTo(s.x,s.y);
+    coverCtx.lineTo(
+      s.x+s.length*Math.cos(s.angle),
+      s.y+s.length*Math.sin(s.angle)
+    );
+    coverCtx.stroke();
+
+    progress=strokeIndex/strokes.length;
+
+    const rect=container.getBoundingClientRect();
+
+    pencil.style.left=
+      (s.x/W*rect.width-15)+"px";
+
+    pencil.style.top=
+      (s.y/H*rect.height-15)+"px";
+
+  }
+
+  // Recompose the image and progressively erased paper
+  ctx.clearRect(0,0,W,H);
+
+  ctx.drawImage(uploadedImage,
+    window.imageFit.ox,
+    window.imageFit.oy,
+    window.imageFit.iw,
+    window.imageFit.ih
+  );
+
+  ctx.drawImage(cover,0,0);
+
+  texture.needsUpdate=true;
+
+}
+
+document.getElementById("resetBtn").onclick=()=>{
+
+  drawing=false;
+  pencil.style.display="none";
+
+  makePaper();
+
+  ctx.clearRect(0,0,W,H);
+
+  if(uploadedImage){
+    ctx.drawImage(uploadedImage,
+      window.imageFit.ox,
+      window.imageFit.oy,
+      window.imageFit.iw,
+      window.imageFit.ih
+    );
+    ctx.drawImage(cover,0,0);
+  }else{
+    drawPlaceholder();
+  }
+
+  texture.needsUpdate=true;
+
+  document.getElementById("status").textContent=
+    "VIEW RESET";
+
+};
+
+// ===================================
+// PETALS
+// ===================================
+
+const petals=[];
+
+for(let i=0;i<65;i++){
+
+  const petal=new THREE.Mesh(
+    new THREE.SphereGeometry(0.045,8,8),
+    new THREE.MeshBasicMaterial({color:0xff83b2})
+  );
+
+  petal.scale.set(1.3,0.5,0.5);
+
+  petal.position.set(
+    (Math.random()-0.5)*12,
+    Math.random()*10-5,
+    (Math.random()-0.5)*4
+  );
+
+  petal.userData.speed=0.006+Math.random()*0.012;
+
+  scene.add(petal);
+  petals.push(petal);
+
+}
+
+// ===================================
+// QUOTES
+// ===================================
+
+const quotes=[
+
+"Beauty is not just what the eyes see; it is what the heart feels.",
+
+"Some sketches are drawn with pencils, but some memories are drawn with love.",
+
+"Rupa, your beauty is a beautiful story that words can never completely describe.",
+
+"Every beautiful feeling deserves its own little universe.",
+
+"Some people inspire art without even trying.",
+
+"Every pencil stroke carries a little piece of imagination."
+
+];
+
+let quoteIndex=0;
+
+window.changeQuote=(direction)=>{
+
+  quoteIndex=(quoteIndex+direction+quotes.length)%quotes.length;
+
+  const q=document.getElementById("quote");
+
+  q.style.opacity=0;
+
+  setTimeout(()=>{
+    q.textContent=quotes[quoteIndex];
+    q.style.opacity=1;
+  },350);
+
+};
+
+// ===================================
+// MUSIC
+// ===================================
+
+const music=document.getElementById("music");
+
+document.getElementById("audioUpload").onchange=e=>{
+
+  const file=e.target.files[0];
+
+  if(!file)return;
+
+  music.src=URL.createObjectURL(file);
+  music.play();
+
+  document.getElementById("musicBtn").textContent="Ⅱ Pause Music";
+
+};
+
+document.getElementById("musicBtn").onclick=async()=>{
+
+  if(!music.src){
+
+    document.getElementById("audioUpload").click();
+    return;
+
+  }
+
+  if(music.paused){
+
+    await music.play();
+
+    document.getElementById("musicBtn").textContent="Ⅱ Pause Music";
+
+  }else{
+
+    music.pause();
+
+    document.getElementById("musicBtn").textContent="♫ Play Music";
+
+  }
+
+};
+
+document.getElementById("volume").oninput=e=>{
+  music.volume=Number(e.target.value);
+};
+
+// ===================================
+// 360 ROTATION
+// ===================================
+
+document.getElementById("rotateBtn").onclick=()=>{
+
+  controls.autoRotate=!controls.autoRotate;
+
+  document.getElementById("rotateBtn").textContent=
+    controls.autoRotate?"360° Rotation: ON":"360° Rotation: OFF";
+
+};
+
+// ===================================
+// MAIN ANIMATION
+// ===================================
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  animateDrawing();
+
+  const t=performance.now()*0.001;
+
+  group.position.y=Math.sin(t)*0.05;
+
+  petals.forEach(p=>{
+
+    p.position.y-=p.userData.speed;
+    p.position.x+=Math.sin(t+p.position.y)*0.002;
+    p.rotation.z+=0.01;
+
+    if(p.position.y<-6)p.position.y=6;
+
+  });
+
+  controls.update();
+
+  renderer.render(scene,camera);
+
+}
+
+animate();
+
+// ===================================
+// RESPONSIVE
+// ===================================
+
+window.addEventListener("resize",()=>{
+
+  const w=container.clientWidth;
+  const h=container.clientHeight;
+
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(w,h);
+
+});
+
+</script>
+
+</body>
+</html>
