@@ -543,9 +543,22 @@ nav a:hover{color:var(--pink)}
 </div>
 <audio id="bgMusic" loop></audio>
 
-<!-- THREE.JS -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+<!-- THREE.JS via ES Modules (fixes r160 deprecation + OrbitControls constructor error) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+window._THREE = THREE;
+window._OrbitControls = OrbitControls;
+</script>
 
 <script>
 "use strict";
@@ -686,8 +699,15 @@ let collageImg=null,portraitImg=null;
 function tryLoadImages(){
   return new Promise(resolve=>{
     let n=0;const done=()=>{if(++n===2)resolve()};
-    const c=new Image();c.onload=()=>{collageImg=c;done()};c.onerror=done;c.src='collage.png';
-    const p=new Image();p.onload=()=>{portraitImg=p;done()};p.onerror=done;p.src='portrait.png';
+    const c=new Image();
+    c.onload=()=>{collageImg=c;console.log('✓ collage.png loaded:',c.width,'x',c.height);done()};
+    c.onerror=()=>{console.warn('✗ collage.png failed to load');done()};
+    c.src='collage.png';
+    
+    const p=new Image();
+    p.onload=()=>{portraitImg=p;console.log('✓ portrait.png loaded:',p.width,'x',p.height);done()};
+    p.onerror=()=>{console.warn('✗ portrait.png failed to load');done()};
+    p.src='portrait.png';
   });
 }
 
@@ -888,6 +908,15 @@ window.addEventListener('resize',resizeDraw);
 // 3D SCENE
 // ══════════════════════════════════════
 function init3D(){
+  // Use THREE and OrbitControls exposed by the ES module script above
+  const THREE = window._THREE;
+  const OrbitControls = window._OrbitControls;
+  if(!THREE || !OrbitControls){
+    // Module not ready yet — retry in 50ms
+    setTimeout(init3D, 50);
+    return;
+  }
+
   const wrap=document.getElementById('threeWrap');
   const isMob=window.innerWidth<600;
   const W=wrap.clientWidth||Math.min(1100,window.innerWidth-32);
@@ -910,7 +939,7 @@ function init3D(){
   const camera=new THREE.PerspectiveCamera(isMob?52:40,W/H,.1,300);
   camera.position.set(0,.3,isMob?8:6.8);
 
-  const ctrl=new THREE.OrbitControls(camera,renderer.domElement);
+  const ctrl=new OrbitControls(camera,renderer.domElement);
   ctrl.enableDamping=true;ctrl.dampingFactor=.07;
   ctrl.autoRotate=true;ctrl.autoRotateSpeed=.55;
   ctrl.minDistance=isMob?4:3;ctrl.maxDistance=isMob?18:15;
@@ -928,8 +957,10 @@ function init3D(){
   const pg=new THREE.Group();
   let ptex;
   if(portraitImg){
+    console.log('✓ Using portrait.png for 3D texture');
     ptex=new THREE.Texture(portraitImg);ptex.needsUpdate=true;ptex.colorSpace=THREE.SRGBColorSpace;
   } else {
+    console.warn('✗ No portrait.png — using demo canvas');
     const tc=document.createElement('canvas');tc.width=600;tc.height=600;
     const tcx=tc.getContext('2d');
     const g=tcx.createLinearGradient(0,0,600,600);g.addColorStop(0,'#f5f0ea');g.addColorStop(1,'#e3dace');
@@ -1096,16 +1127,24 @@ document.getElementById('volSlider').addEventListener('input',e=>{bgm.volume=+e.
 bgm.volume=.5;
 
 // ══════════════════════════════════════
-// BOOT
+// BOOT — wait for ES module then start
 // ══════════════════════════════════════
-window.addEventListener('load',async()=>{
+function waitForThree(cb, attempts=0){
+  if(window._THREE && window._OrbitControls){ cb(); return; }
+  if(attempts > 100){ console.error('Three.js ES module failed to load'); cb(); return; }
+  setTimeout(()=>waitForThree(cb, attempts+1), 50);
+}
+
+window.addEventListener('load', async ()=>{
   await tryLoadImages();
   resizeDraw();
-  bakeGrain(drawCV.width,drawCV.height);
-  renderStage(0,0);
+  bakeGrain(drawCV.width, drawCV.height);
+  renderStage(0, 0);
   updateDrawUI();
-  init3D();
-  setTimeout(()=>{drActive=true;drPaused=false;animLoop();},1200);
+  waitForThree(()=>{
+    init3D();
+    setTimeout(()=>{ drActive=true; drPaused=false; animLoop(); }, 1200);
+  });
 });
 </script>
 </body>

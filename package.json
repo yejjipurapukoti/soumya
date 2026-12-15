@@ -1,0 +1,12 @@
+{
+  "name": "soumya-3d-website",
+  "version": "1.0.0",
+  "description": "A Beautiful Story — Dedicated to Soumya ❤️",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
